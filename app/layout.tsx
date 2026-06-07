@@ -1,16 +1,80 @@
-// app/layout.tsx — stub, replaced in Task 4
+// app/layout.tsx
 import type { Metadata } from "next";
+import { Cormorant_Garamond, Geist, JetBrains_Mono } from "next/font/google";
+import { Providers } from "./providers";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
 import "./globals.css";
 
+const cormorantGaramond = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-editorial",
+  display: "swap",
+});
+
+const geist = Geist({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "AURALIS",
-  description: "Arte que despierta con la luz.",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
+  ),
+  title: {
+    default: "AURALIS — Arte que despierta con la luz",
+    template: "%s | AURALIS",
+  },
+  description:
+    "Cuadros físicos retroiluminados. Arte mural premium con LED integrado, microperforaciones y colecciones astronómicas. Una ventana de luz a otro lugar.",
+  keywords: [
+    "cuadros con luz",
+    "arte mural luminoso",
+    "mapa estelar personalizado",
+    "lightbox decorativo",
+    "arte astronómico",
+  ],
+  openGraph: {
+    type: "website",
+    locale: "es_ES",
+    siteName: "AURALIS",
+    title: "AURALIS — Arte que despierta con la luz",
+    description:
+      "Cuadros físicos retroiluminados. Arte mural premium con LED integrado.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AURALIS — Arte que despierta con la luz",
+  },
+  robots: { index: true, follow: true },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <html lang="es">
-      <body>{children}</body>
+    <html
+      lang="es"
+      className={`${cormorantGaramond.variable} ${geist.variable} ${jetbrainsMono.variable}`}
+    >
+      <body>
+        <Providers>
+          <Header />
+          <main>{children}</main>
+          <Footer />
+        </Providers>
+      </body>
     </html>
   );
 }
