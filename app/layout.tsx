@@ -70,6 +70,25 @@ export default function RootLayout({
       className={`${cormorantGaramond.variable} ${geist.variable} ${jetbrainsMono.variable}`}
     >
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: "AURALIS",
+              url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://auralis.studio",
+              description:
+                "Arte mural luminoso premium. Cuadros retroiluminados con LED integrado.",
+              sameAs: ["https://instagram.com/auralis.studio"],
+              contactPoint: {
+                "@type": "ContactPoint",
+                email: "hola@auralis.studio",
+                contactType: "customer service",
+              },
+            }),
+          }}
+        />
         <Providers>
           <Header />
           <main>{children}</main>
