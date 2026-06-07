@@ -4,6 +4,7 @@ import { Cormorant_Garamond, Geist, JetBrains_Mono } from "next/font/google";
 import { Providers } from "./providers";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { CartDrawer } from "@/components/layout/CartDrawer";
 import "./globals.css";
 
 const cormorantGaramond = Cormorant_Garamond({
@@ -73,6 +74,7 @@ export default function RootLayout({
           <Header />
           <main>{children}</main>
           <Footer />
+          <CartDrawer />
         </Providers>
       </body>
     </html>
