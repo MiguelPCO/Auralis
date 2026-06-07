@@ -1,8 +1,16 @@
-// app/page.tsx — placeholder, replaced in Task 9
+// app/page.tsx — partial, will be completed in Task 10
+import { Hero } from "@/components/sections/Hero";
+import { WhatIsAuralis } from "@/components/sections/WhatIsAuralis";
+import { BeforeAfterSection } from "@/components/sections/BeforeAfterSection";
+import { HowItWorks } from "@/components/sections/HowItWorks";
+
 export default function HomePage() {
   return (
-    <main style={{ minHeight: "100dvh", display: "flex", alignItems: "center", justifyContent: "center" }}>
-      <p style={{ fontFamily: "var(--font-sans)", color: "var(--color-star-white)" }}>AURALIS</p>
-    </main>
+    <>
+      <Hero />
+      <WhatIsAuralis />
+      <BeforeAfterSection />
+      <HowItWorks />
+    </>
   );
 }
