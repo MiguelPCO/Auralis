@@ -2,9 +2,11 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { EyebrowTag } from "@/components/ui/EyebrowTag";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { CITIES } from "@/lib/cities";
+import { BRAND } from "@/lib/images";
 
 export { CITIES } from "@/lib/cities";
 
@@ -49,6 +51,37 @@ export function CityLanding({ cityKey }: CityLandingProps) {
           <p className="text-[var(--color-lunar-silver)] text-lg mt-6 max-w-2xl leading-relaxed">
             {cityData.description}
           </p>
+        </ScrollReveal>
+      </section>
+
+      {/* ─── Hero visual ───────────────────────────────────── */}
+      <section className="pb-8 max-w-7xl mx-auto px-6">
+        <ScrollReveal>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="card-shell sm:col-span-1 col-span-1">
+              <div className="card-inner aspect-[4/3] relative overflow-hidden bg-[#080d1a]">
+                <Image
+                  src={BRAND.productoInstalado}
+                  alt="Cuadro AURALIS instalado en interior"
+                  fill
+                  priority
+                  className="object-cover"
+                  sizes="(max-width:640px) 100vw, 50vw"
+                />
+              </div>
+            </div>
+            <div className="card-shell">
+              <div className="card-inner aspect-[4/3] relative overflow-hidden bg-[#080d1a]">
+                <Image
+                  src={BRAND.salonPremium}
+                  alt="Salón premium con arte retroiluminado AURALIS"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width:640px) 100vw, 50vw"
+                />
+              </div>
+            </div>
+          </div>
         </ScrollReveal>
       </section>
 

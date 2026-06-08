@@ -58,8 +58,8 @@ export function HowItWorks() {
             className="bg-[var(--color-space-black)] p-8"
           >
             <p
-              className="text-5xl font-light text-[var(--color-graphite-matter)] mb-6"
-              style={{ fontFamily: "var(--font-mono)" }}
+              className="text-5xl font-light mb-6"
+              style={{ fontFamily: "var(--font-mono)", color: "rgba(216,168,79,0.35)" }}
             >
               {step.n}
             </p>

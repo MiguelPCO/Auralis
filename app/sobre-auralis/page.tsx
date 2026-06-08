@@ -1,8 +1,10 @@
 // app/sobre-auralis/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { EyebrowTag } from "@/components/ui/EyebrowTag";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { BRAND } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "Sobre AURALIS — Arte mural luminoso premium",
@@ -29,7 +31,8 @@ export default function SobreAuralisPage() {
   return (
     <div style={{ minHeight: "100dvh" }}>
       {/* ─── Hero ──────────────────────────────────────────── */}
-      <section className="pt-28 pb-20 max-w-7xl mx-auto px-6">
+      <section className="relative overflow-hidden pt-28 pb-20 max-w-7xl mx-auto px-6">
+        <div className="pointer-events-none absolute -top-20 -left-32 w-[600px] h-[500px]" style={{ background: 'radial-gradient(circle at center, rgba(216,168,79,0.07) 0%, transparent 65%)' }} />
         <ScrollReveal className="mb-4">
           <EyebrowTag accent>Sobre AURALIS</EyebrowTag>
         </ScrollReveal>
@@ -61,7 +64,7 @@ export default function SobreAuralisPage() {
           <ScrollReveal>
             <EyebrowTag className="mb-6">Nuestro origen</EyebrowTag>
             <h2
-              className="font-editorial text-4xl md:text-5xl font-light text-[var(--color-star-white)] leading-tight"
+              className="font-editorial text-4xl md:text-5xl font-light text-[var(--color-star-white)] leading-tight mb-8"
               style={{ letterSpacing: "-0.01em" }}
             >
               Arte hecho con{" "}
@@ -69,6 +72,17 @@ export default function SobreAuralisPage() {
                 precisión de ingeniería.
               </em>
             </h2>
+            <div className="card-shell">
+              <div className="card-inner aspect-[4/3] relative overflow-hidden bg-[#080d1a]">
+                <Image
+                  src={BRAND.campanaEditorial}
+                  alt="Campaña editorial AURALIS — obra retroiluminada"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width:1024px) 100vw, 50vw"
+                />
+              </div>
+            </div>
           </ScrollReveal>
 
           <ScrollReveal delay={0.15}>

@@ -1,9 +1,11 @@
 // app/como-funciona/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { EyebrowTag } from "@/components/ui/EyebrowTag";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { LayersDiagram } from "@/components/ui/LayersDiagram";
+import { BRAND } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "Cómo funciona — AURALIS",
@@ -16,16 +18,22 @@ const PROCESS_STEPS = [
     n: "01",
     title: "Elige tu cielo",
     desc: "Selecciona una colección o crea tu mapa estelar personalizado: fecha, lugar, temperatura de luz y tamaño de marco.",
+    image: BRAND.configuradorDesktop,
+    imageAlt: "Configurador Custom Sky AURALIS — escritorio",
   },
   {
     n: "02",
     title: "Fabricamos tu pieza",
     desc: "Imprimimos, ensamblamos y calibramos cada cuadro a mano en nuestro taller. Tiempo de producción: 5–8 días hábiles.",
+    image: BRAND.cajaAbierta,
+    imageAlt: "Pieza AURALIS en proceso de embalaje",
   },
   {
     n: "03",
     title: "Instala y disfruta",
     desc: "Llega listo para colgar con sistema de montaje incluido. Conecta, regula la intensidad y transforma tu espacio.",
+    image: BRAND.productoInstalado,
+    imageAlt: "Cuadro AURALIS instalado en pared",
   },
 ] as const;
 
@@ -85,7 +93,8 @@ export default function ComoFuncionaPage() {
   return (
     <div style={{ minHeight: "100dvh" }}>
       {/* ─── Hero ──────────────────────────────────────────── */}
-      <section className="pt-28 pb-20 max-w-7xl mx-auto px-6">
+      <section className="relative overflow-hidden pt-28 pb-20 max-w-7xl mx-auto px-6">
+        <div className="pointer-events-none absolute -top-20 -left-32 w-[600px] h-[500px]" style={{ background: 'radial-gradient(circle at center, rgba(216,168,79,0.07) 0%, transparent 65%)' }} />
         <ScrollReveal className="mb-4">
           <EyebrowTag accent>Cómo funciona</EyebrowTag>
         </ScrollReveal>
@@ -126,7 +135,7 @@ export default function ComoFuncionaPage() {
               {LAYER_DESCRIPTIONS.map((layer) => (
                 <div
                   key={layer.label}
-                  className="flex gap-4 p-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-graphite-matter)]/30"
+                  className="flex gap-4 p-4 rounded-xl border border-white/[0.14] bg-[var(--color-observatory-navy)]"
                 >
                   <div className="shrink-0 mt-0.5">
                     <span
@@ -183,19 +192,31 @@ export default function ComoFuncionaPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-[var(--color-border)]">
           {PROCESS_STEPS.map((step) => (
-            <ScrollReveal key={step.n} className="bg-[var(--color-space-black)] p-8">
-              <p
-                className="text-5xl font-light text-[var(--color-graphite-matter)] mb-6"
-                style={{ fontFamily: "var(--font-mono)" }}
-              >
-                {step.n}
-              </p>
-              <h3 className="font-editorial text-xl font-medium text-[var(--color-star-white)] mb-3">
-                {step.title}
-              </h3>
-              <p className="text-sm text-[var(--color-lunar-silver)] leading-relaxed">
-                {step.desc}
-              </p>
+            <ScrollReveal key={step.n} className="bg-[var(--color-space-black)] flex flex-col">
+              <div className="relative aspect-[16/9] overflow-hidden">
+                <Image
+                  src={step.image}
+                  alt={step.imageAlt}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width:640px) 100vw, 33vw"
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[var(--color-space-black)] opacity-60 pointer-events-none" />
+              </div>
+              <div className="p-8">
+                <p
+                  className="text-5xl font-light mb-6"
+                  style={{ fontFamily: "var(--font-mono)", color: "rgba(216,168,79,0.35)" }}
+                >
+                  {step.n}
+                </p>
+                <h3 className="font-editorial text-xl font-medium text-[var(--color-star-white)] mb-3">
+                  {step.title}
+                </h3>
+                <p className="text-sm text-[var(--color-lunar-silver)] leading-relaxed">
+                  {step.desc}
+                </p>
+              </div>
             </ScrollReveal>
           ))}
         </div>
@@ -217,10 +238,23 @@ export default function ComoFuncionaPage() {
           </h2>
         </ScrollReveal>
 
+        <ScrollReveal className="mb-10">
+          <div className="relative w-full rounded-2xl overflow-hidden aspect-[21/9]">
+            <Image
+              src={BRAND.temperaturasLuz}
+              alt="Temperaturas de luz AURALIS — 2700K, 3000K y 4000K"
+              fill
+              className="object-cover object-center"
+              sizes="100vw"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+          </div>
+        </ScrollReveal>
+
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {LIGHT_TEMPS.map((temp) => (
             <ScrollReveal key={temp.kelvin}>
-              <div className="h-full p-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-graphite-matter)]/40 flex flex-col gap-4">
+              <div className="h-full p-6 rounded-2xl border border-white/[0.14] bg-[var(--color-observatory-navy)] flex flex-col gap-4">
                 {/* Swatch */}
                 <div
                   className="w-10 h-10 rounded-full"

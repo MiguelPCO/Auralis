@@ -1,8 +1,10 @@
 // components/sections/WhatIsAuralis.tsx
+import Image from "next/image";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { EyebrowTag } from "@/components/ui/EyebrowTag";
 import { StaggerContainer } from "@/components/ui/StaggerContainer";
 import { fadeInUp, slideInRight } from "@/lib/animations";
+import { BRAND } from "@/lib/images";
 
 const SPECS = [
   { label: "Marco", value: "Aluminio anodizado / Nogal premium" },
@@ -69,13 +71,18 @@ export function WhatIsAuralis() {
 
         <ScrollReveal variants={slideInRight} delay={0.15}>
           <div className="card-shell">
-            <div className="card-inner aspect-[3/4] bg-gradient-to-br from-[var(--color-observatory-navy)] to-[var(--color-graphite-matter)] flex items-center justify-center">
-              <p
-                className="text-xs text-[var(--color-lunar-silver)] opacity-40"
-                style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.1em" }}
-              >
-                PRODUCT IMAGE
-              </p>
+            <div className="card-inner aspect-[3/4] relative overflow-hidden bg-[#080d1a]">
+              <Image
+                src={BRAND.productoEncendido}
+                alt="Pieza AURALIS encendida — arte mural retroiluminado"
+                fill
+                className="object-cover"
+                sizes="(max-width:768px) 100vw, 50vw"
+              />
+              {/* Subtle frame vignette */}
+              <div className="absolute inset-0 pointer-events-none" style={{
+                boxShadow: "inset 0 0 60px rgba(0,0,0,0.5)"
+              }} />
             </div>
           </div>
         </ScrollReveal>

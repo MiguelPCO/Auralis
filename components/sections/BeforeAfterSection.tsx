@@ -1,7 +1,8 @@
 // components/sections/BeforeAfterSection.tsx
+import Image from "next/image";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { EyebrowTag } from "@/components/ui/EyebrowTag";
-import { BeforeAfterSlider } from "@/components/ui/BeforeAfterSlider";
+import { BRAND } from "@/lib/images";
 
 export function BeforeAfterSection() {
   return (
@@ -11,7 +12,6 @@ export function BeforeAfterSection() {
           <ScrollReveal className="mb-4">
             <EyebrowTag>Dos estados</EyebrowTag>
           </ScrollReveal>
-
           <ScrollReveal delay={0.1}>
             <h2
               className="font-editorial text-5xl md:text-6xl font-light text-[var(--color-star-white)] leading-tight"
@@ -20,33 +20,24 @@ export function BeforeAfterSection() {
               Una misma obra.
             </h2>
           </ScrollReveal>
-
           <ScrollReveal delay={0.15}>
             <p className="text-[var(--color-lunar-silver)] mt-4 text-base max-w-md mx-auto">
-              De día, una pieza mural elegante. De noche, una fuente de luz
-              emocional.
+              De día, una pieza mural elegante. De noche, una fuente de luz emocional.
             </p>
           </ScrollReveal>
         </div>
 
         <ScrollReveal delay={0.2} className="max-w-3xl mx-auto">
-          <BeforeAfterSlider
-            beforeSrc="/images/placeholder-off.jpg"
-            afterSrc="/images/placeholder-on.jpg"
-            beforeAlt="Andromeda Drift apagado — obra mural elegante"
-            afterAlt="Andromeda Drift encendido — atmósfera luminosa"
-            aspectRatio="3/2"
-            className="shadow-[0_40px_80px_-20px_rgba(0,0,0,0.6)]"
-          />
-        </ScrollReveal>
-
-        <ScrollReveal delay={0.3} className="text-center mt-8">
-          <p
-            className="text-xs text-[var(--color-lunar-silver)] opacity-50"
-            style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.15em" }}
-          >
-            Arrastra para comparar · Andromeda Drift · Deep Space Collection
-          </p>
+          <div className="relative overflow-hidden rounded-2xl shadow-[0_40px_80px_-20px_rgba(0,0,0,0.7)]">
+            <Image
+              src={BRAND.arteDespiertaLuz}
+              alt="Pieza AURALIS apagada vs encendida — comparativa OFF/ON"
+              width={1200}
+              height={800}
+              className="w-full h-auto object-cover"
+              sizes="(max-width:768px) 100vw, 896px"
+            />
+          </div>
         </ScrollReveal>
       </div>
     </section>

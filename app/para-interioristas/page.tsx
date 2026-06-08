@@ -1,8 +1,10 @@
 // app/para-interioristas/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { EyebrowTag } from "@/components/ui/EyebrowTag";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { BRAND } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "Para interioristas — AURALIS Trade Program",
@@ -53,7 +55,8 @@ export default function ParaInterioristasPage() {
   return (
     <div style={{ minHeight: "100dvh" }}>
       {/* ─── Hero ──────────────────────────────────────────── */}
-      <section className="pt-28 pb-20 max-w-7xl mx-auto px-6">
+      <section className="relative overflow-hidden pt-28 pb-20 max-w-7xl mx-auto px-6">
+        <div className="pointer-events-none absolute -top-20 -left-32 w-[600px] h-[500px]" style={{ background: 'radial-gradient(circle at center, rgba(216,168,79,0.07) 0%, transparent 65%)' }} />
         <ScrollReveal className="mb-4">
           <EyebrowTag accent>Para interioristas</EyebrowTag>
         </ScrollReveal>
@@ -77,6 +80,23 @@ export default function ParaInterioristasPage() {
         </ScrollReveal>
       </section>
 
+      {/* ─── Hero visual ───────────────────────────────────── */}
+      <section className="pb-8 max-w-7xl mx-auto px-6">
+        <ScrollReveal>
+          <div className="relative w-full rounded-2xl overflow-hidden aspect-[21/9]">
+            <Image
+              src={BRAND.tripticoLobby}
+              alt="Tríptico AURALIS instalado en lobby profesional"
+              fill
+              priority
+              className="object-cover object-center"
+              sizes="100vw"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-transparent to-transparent pointer-events-none" />
+          </div>
+        </ScrollReveal>
+      </section>
+
       {/* ─── Benefits ──────────────────────────────────────── */}
       <section className="py-16 md:py-24 max-w-7xl mx-auto px-6 border-t border-[var(--color-border)]">
         <ScrollReveal className="mb-4">
@@ -96,7 +116,7 @@ export default function ParaInterioristasPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {BENEFITS.map((benefit) => (
             <ScrollReveal key={benefit.title}>
-              <div className="h-full p-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-graphite-matter)]/40 flex flex-col gap-4">
+              <div className="h-full p-6 rounded-2xl border border-white/[0.14] bg-[var(--color-observatory-navy)] flex flex-col gap-4">
                 <div
                   className="w-1 h-8 rounded-full"
                   style={{
@@ -125,6 +145,29 @@ export default function ParaInterioristasPage() {
         </div>
       </section>
 
+      {/* ─── B2B image grid ────────────────────────────────── */}
+      <section className="py-8 max-w-7xl mx-auto px-6">
+        <ScrollReveal>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+            <div className="card-shell col-span-2 md:col-span-1">
+              <div className="card-inner aspect-[4/3] relative overflow-hidden bg-[#080d1a]">
+                <Image src={BRAND.paginaInterioristas} alt="Programa trade AURALIS para interioristas" fill className="object-cover" sizes="(max-width:768px) 100vw, 33vw" />
+              </div>
+            </div>
+            <div className="card-shell">
+              <div className="card-inner aspect-[4/3] relative overflow-hidden bg-[#080d1a]">
+                <Image src={BRAND.proyectoHospitality} alt="Proyecto hospitality AURALIS" fill className="object-cover" sizes="(max-width:768px) 50vw, 33vw" />
+              </div>
+            </div>
+            <div className="card-shell">
+              <div className="card-inner aspect-[4/3] relative overflow-hidden bg-[#080d1a]">
+                <Image src={BRAND.instalacionProfesional} alt="Instalación profesional AURALIS" fill className="object-cover" sizes="(max-width:768px) 50vw, 33vw" />
+              </div>
+            </div>
+          </div>
+        </ScrollReveal>
+      </section>
+
       {/* ─── Process ───────────────────────────────────────── */}
       <section className="py-16 md:py-24 max-w-7xl mx-auto px-6 border-t border-[var(--color-border)]">
         <ScrollReveal className="mb-4">
@@ -147,8 +190,8 @@ export default function ParaInterioristasPage() {
           {PROCESS_STEPS.map((step) => (
             <ScrollReveal key={step.n} className="bg-[var(--color-space-black)] p-8">
               <p
-                className="text-5xl font-light text-[var(--color-graphite-matter)] mb-6"
-                style={{ fontFamily: "var(--font-mono)" }}
+                className="text-5xl font-light mb-6"
+                style={{ fontFamily: "var(--font-mono)", color: "rgba(216,168,79,0.35)" }}
               >
                 {step.n}
               </p>

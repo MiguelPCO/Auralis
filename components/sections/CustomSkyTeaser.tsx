@@ -1,7 +1,9 @@
 // components/sections/CustomSkyTeaser.tsx
 import Link from "next/link";
+import Image from "next/image";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { EyebrowTag } from "@/components/ui/EyebrowTag";
+import { BRAND } from "@/lib/images";
 
 export function CustomSkyTeaser() {
   return (
@@ -10,86 +12,14 @@ export function CustomSkyTeaser() {
         {/* Visual preview */}
         <ScrollReveal className="order-2 md:order-1">
           <div className="card-shell max-w-sm mx-auto">
-            <div className="card-inner aspect-square bg-[var(--color-observatory-navy)] relative overflow-hidden flex items-center justify-center">
-              <div
-                className="absolute inset-0"
-                style={{
-                  background:
-                    "radial-gradient(ellipse 80% 80% at 50% 50%, rgba(103,199,212,0.05) 0%, transparent 60%)",
-                }}
+            <div className="card-inner aspect-[3/4] relative overflow-hidden bg-[#080d1a]">
+              <Image
+                src={BRAND.campanaNightChose}
+                alt="Custom Sky — El cielo de una noche importante"
+                fill
+                className="object-cover"
+                sizes="(max-width:768px) 100vw, 384px"
               />
-              <svg
-                className="absolute inset-0 w-full h-full opacity-20"
-                viewBox="0 0 300 300"
-                aria-hidden="true"
-              >
-                {(
-                  [
-                    [150, 80, 180, 120],
-                    [180, 120, 160, 160],
-                    [160, 160, 130, 140],
-                    [130, 140, 150, 80],
-                    [200, 100, 220, 140],
-                    [100, 200, 140, 220],
-                  ] as [number, number, number, number][]
-                ).map(([x1, y1, x2, y2], i) => (
-                  <line
-                    key={i}
-                    x1={x1}
-                    y1={y1}
-                    x2={x2}
-                    y2={y2}
-                    stroke="#b9bdc6"
-                    strokeWidth="0.5"
-                  />
-                ))}
-                {(
-                  [
-                    [150, 80],
-                    [180, 120],
-                    [160, 160],
-                    [130, 140],
-                    [200, 100],
-                    [220, 140],
-                    [100, 200],
-                    [140, 220],
-                    [80, 100],
-                    [240, 200],
-                    [170, 230],
-                    [60, 180],
-                  ] as [number, number][]
-                ).map(([cx, cy], i) => (
-                  <circle
-                    key={i}
-                    cx={cx}
-                    cy={cy}
-                    r={i < 4 ? 2 : 1.2}
-                    fill="#f4f1e8"
-                  />
-                ))}
-              </svg>
-              <div className="relative z-10 text-center px-8">
-                <p
-                  className="text-xs text-[var(--color-lunar-silver)] mb-1"
-                  style={{
-                    fontFamily: "var(--font-mono)",
-                    letterSpacing: "0.15em",
-                    opacity: 0.7,
-                  }}
-                >
-                  Madrid · 14.02.2024
-                </p>
-                <p
-                  className="text-xs text-[var(--color-lunar-silver)]"
-                  style={{
-                    fontFamily: "var(--font-mono)",
-                    letterSpacing: "0.1em",
-                    opacity: 0.5,
-                  }}
-                >
-                  40.4168° N · 3.7038° W
-                </p>
-              </div>
             </div>
           </div>
         </ScrollReveal>

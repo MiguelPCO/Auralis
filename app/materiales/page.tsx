@@ -1,8 +1,10 @@
 // app/materiales/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { EyebrowTag } from "@/components/ui/EyebrowTag";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { BRAND } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "Materiales y calidad — AURALIS",
@@ -41,7 +43,8 @@ export default function MaterialesPage() {
   return (
     <div style={{ minHeight: "100dvh" }}>
       {/* ─── Hero ──────────────────────────────────────────── */}
-      <section className="pt-28 pb-20 max-w-7xl mx-auto px-6">
+      <section className="relative overflow-hidden pt-28 pb-20 max-w-7xl mx-auto px-6">
+        <div className="pointer-events-none absolute -top-20 -left-32 w-[600px] h-[500px]" style={{ background: 'radial-gradient(circle at center, rgba(103,199,212,0.06) 0%, transparent 65%)' }} />
         <ScrollReveal className="mb-4">
           <EyebrowTag accent>Materiales</EyebrowTag>
         </ScrollReveal>
@@ -62,6 +65,29 @@ export default function MaterialesPage() {
             seleccionados con criterio museístico. Sin compromisos en ninguno
             de ellos.
           </p>
+        </ScrollReveal>
+      </section>
+
+      {/* ─── Material board visual ─────────────────────────── */}
+      <section className="py-8 max-w-7xl mx-auto px-6">
+        <ScrollReveal>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div className="card-shell col-span-2">
+              <div className="card-inner aspect-[16/9] relative overflow-hidden bg-[#080d1a]">
+                <Image src={BRAND.materialBoard} alt="Material board AURALIS — muestras de acabado" fill className="object-cover" sizes="(max-width:768px) 100vw, 50vw" />
+              </div>
+            </div>
+            <div className="card-shell">
+              <div className="card-inner aspect-square relative overflow-hidden bg-[#080d1a]">
+                <Image src={BRAND.macroMicroperf} alt="Macro microperforaciones AURALIS" fill className="object-cover" sizes="(max-width:768px) 50vw, 25vw" />
+              </div>
+            </div>
+            <div className="card-shell">
+              <div className="card-inner aspect-square relative overflow-hidden bg-[#080d1a]">
+                <Image src={BRAND.detalleEsquina} alt="Detalle esquina marco AURALIS" fill className="object-cover" sizes="(max-width:768px) 50vw, 25vw" />
+              </div>
+            </div>
+          </div>
         </ScrollReveal>
       </section>
 
@@ -86,7 +112,7 @@ export default function MaterialesPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {MATERIALS.map((mat) => (
             <ScrollReveal key={mat.name}>
-              <div className="h-full p-8 rounded-2xl border border-[var(--color-border)] bg-[var(--color-graphite-matter)]/40 flex flex-col gap-4">
+              <div className="h-full p-8 rounded-2xl border border-white/[0.14] bg-[var(--color-observatory-navy)] flex flex-col gap-4">
                 <div
                   className="w-8 h-0.5 rounded-full"
                   style={{
@@ -114,6 +140,22 @@ export default function MaterialesPage() {
             </ScrollReveal>
           ))}
         </div>
+      </section>
+
+      {/* ─── Process visual ────────────────────────────────── */}
+      <section className="py-8 max-w-7xl mx-auto px-6">
+        <ScrollReveal>
+          <div className="relative w-full rounded-2xl overflow-hidden aspect-[21/9]">
+            <Image
+              src={BRAND.carruselMateriales}
+              alt="Materiales y proceso de fabricación AURALIS"
+              fill
+              className="object-cover object-center"
+              sizes="100vw"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+          </div>
+        </ScrollReveal>
       </section>
 
       {/* ─── Certifications ────────────────────────────────── */}

@@ -2,9 +2,26 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { EyebrowTag } from "@/components/ui/EyebrowTag";
 import { heroTitle, heroSubtitle, heroCTA } from "@/lib/animations";
+import { BRAND } from "@/lib/images";
+
+// Deterministic star field — computed once at module load
+const STARS = (() => {
+  const out: { x: number; y: number; r: number; o: number }[] = [];
+  let s = 42;
+  const next = () => { s = (s * 1664525 + 1013904223) & 0x7fffffff; return s; };
+  for (let i = 0; i < 90; i++) {
+    const x = (next() % 10000) / 100;
+    const y = (next() % 7000) / 100; // top 70%
+    const r = i % 18 === 0 ? 2 : i % 6 === 0 ? 1.4 : 0.8;
+    const o = 0.2 + (next() % 60) / 100;
+    out.push({ x, y, r, o });
+  }
+  return out;
+})();
 
 export function Hero() {
   const shouldReduce = useReducedMotion();
@@ -14,23 +31,50 @@ export function Hero() {
       className="relative flex items-end pb-24 overflow-hidden"
       style={{ minHeight: "100dvh" }}
     >
-      {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0b1020] via-[#050608] to-[#050608]" />
+      {/* Base gradient */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#080e22] via-[#050608] to-[#050608]" />
 
-      {/* Atmospheric light */}
+      {/* Hero background image */}
+      <Image
+        src={BRAND.salonPremium}
+        alt="AURALIS — Arte mural luminoso en salón premium"
+        fill
+        priority
+        className="object-cover object-center"
+        style={{ opacity: 0.45, mixBlendMode: "luminosity" }}
+        sizes="100vw"
+      />
+
+      {/* Star field */}
+      <svg
+        className="absolute inset-0 w-full h-full pointer-events-none"
+        aria-hidden="true"
+        preserveAspectRatio="xMidYMid slice"
+        viewBox="0 0 100 100"
+      >
+        {STARS.map((s, i) => (
+          <circle key={i} cx={s.x} cy={s.y} r={s.r * 0.15} fill="#f4f1e8" opacity={s.o} />
+        ))}
+      </svg>
+
+      {/* Nebula atmosphere — boosted opacity */}
       <div
-        className="absolute inset-0 opacity-60"
+        className="absolute inset-0"
         style={{
           background: `
-            radial-gradient(ellipse 80% 60% at 70% 30%, rgba(103,199,212,0.06) 0%, transparent 60%),
-            radial-gradient(ellipse 60% 40% at 20% 60%, rgba(166,77,120,0.08) 0%, transparent 50%),
-            radial-gradient(ellipse 40% 40% at 50% 10%, rgba(216,168,79,0.04) 0%, transparent 60%)
+            radial-gradient(ellipse 70% 50% at 75% 25%, rgba(103,199,212,0.18) 0%, transparent 55%),
+            radial-gradient(ellipse 55% 45% at 18% 55%, rgba(166,77,120,0.14) 0%, transparent 50%),
+            radial-gradient(ellipse 45% 35% at 50% 8%, rgba(216,168,79,0.10) 0%, transparent 55%),
+            radial-gradient(ellipse 30% 30% at 85% 70%, rgba(45,27,78,0.35) 0%, transparent 60%)
           `,
         }}
       />
 
-      {/* Vignette */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-space-black)] via-transparent to-[rgba(5,6,8,0.4)]" />
+      {/* Bottom vignette */}
+      <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-space-black)] via-transparent to-transparent" />
+
+      {/* Subtle top vignette so header reads */}
+      <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-[rgba(5,6,8,0.5)] to-transparent" />
 
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-6 pb-8 w-full">
@@ -39,10 +83,7 @@ export function Hero() {
           animate="visible"
           className="max-w-2xl"
         >
-          <motion.div
-            variants={shouldReduce ? undefined : heroCTA}
-            className="mb-6"
-          >
+          <motion.div variants={shouldReduce ? undefined : heroCTA} className="mb-6">
             <EyebrowTag accent>Arte mural luminoso</EyebrowTag>
           </motion.div>
 
@@ -53,9 +94,7 @@ export function Hero() {
           >
             Arte que
             <br />
-            <em className="not-italic text-[var(--color-supernova-gold)]">
-              despierta
-            </em>
+            <em className="not-italic text-[var(--color-supernova-gold)]">despierta</em>
             <br />
             con la luz.
           </motion.h1>
@@ -85,7 +124,7 @@ export function Hero() {
 
             <Link
               href="/personaliza-tu-cielo"
-              className="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-[var(--color-border)] text-[var(--color-star-white)] text-sm hover:border-[var(--color-lunar-silver)] hover:bg-white/5 transition-all duration-200"
+              className="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-white/[0.22] text-[var(--color-star-white)] text-sm hover:border-white/[0.45] hover:bg-white/[0.06] transition-all duration-200"
             >
               Personalizar mi cielo
             </Link>

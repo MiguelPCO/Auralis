@@ -15,7 +15,8 @@ export default function PreguntasFrecuentesPage() {
   return (
     <div style={{ minHeight: "100dvh" }}>
       {/* ─── Header ──────────────────────────────────────────── */}
-      <section className="pt-28 pb-8 max-w-4xl mx-auto px-6">
+      <section className="relative overflow-hidden pt-28 pb-8 max-w-4xl mx-auto px-6">
+        <div className="pointer-events-none absolute -top-20 -left-32 w-[600px] h-[500px]" style={{ background: 'radial-gradient(circle at center, rgba(103,199,212,0.06) 0%, transparent 65%)' }} />
         <ScrollReveal className="mb-4">
           <EyebrowTag accent>Ayuda</EyebrowTag>
         </ScrollReveal>

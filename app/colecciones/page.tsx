@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { EyebrowTag } from "@/components/ui/EyebrowTag";
 import type { ShopifyCollection } from "@/lib/shopify/types";
+import { COLLECTIONS, BRAND } from "@/lib/images";
 
 export const revalidate = 60;
 
@@ -49,11 +50,66 @@ export default async function CollectionsPage() {
         </div>
 
         {collections.length === 0 ? (
-          <p className="text-[var(--color-lunar-silver)] text-sm" style={{ fontFamily: "var(--font-mono)", opacity: 0.5 }}>
-            {process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN
-              ? "No hay colecciones disponibles."
-              : "Conecta Shopify para ver colecciones."}
-          </p>
+          <>
+            {/* Hero gallery image */}
+            <div className="relative w-full rounded-2xl overflow-hidden mb-12 aspect-[16/9]">
+              <Image
+                src={BRAND.galeriaAuralis}
+                alt="Galería AURALIS — ocho colecciones de arte mural luminoso"
+                fill
+                priority
+                className="object-cover object-center"
+                sizes="100vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute bottom-6 left-8">
+                <p className="text-xs uppercase tracking-[0.2em] text-[var(--color-lunar-silver)] opacity-60" style={{ fontFamily: "var(--font-mono)" }}>
+                  Ocho formas de habitar la luz.
+                </p>
+              </div>
+            </div>
+
+            {/* All 8 collections grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              {(
+                [
+                  { slug: "deep-space",    name: "Deep Space",        desc: "Galaxias, nebulosas y estrellas profundas." },
+                  { slug: "lunar",         name: "Lunar",             desc: "Superficies lunares, fases y eclipses." },
+                  { slug: "constellation", name: "Constellation",     desc: "Mapas estelares y constelaciones." },
+                  { slug: "ocean-light",   name: "Ocean Light",       desc: "Bioluminiscencia y océano profundo." },
+                  { slug: "forest-glow",   name: "Forest Glow",       desc: "Bosques, luciérnagas y luz dorada." },
+                  { slug: "earth-at-night",name: "Earth at Night",    desc: "Ciudades nocturnas desde el espacio." },
+                  { slug: "observatory",   name: "Observatory Series",desc: "Arte astronómico de precisión." },
+                  { slug: "custom-sky",    name: "Custom Sky",        desc: "El cielo de una noche importante." },
+                ] as const
+              ).map((col) => (
+                <Link key={col.slug} href={`/colecciones/${col.slug}`} className="group block">
+                  <div className="card-shell">
+                    <div className="card-inner overflow-hidden bg-[#080d1a]">
+                      {/* Image — natural ratio, no crop */}
+                      <div className="overflow-hidden">
+                        <Image
+                          src={COLLECTIONS[col.slug].hero}
+                          alt={col.name}
+                          width={800}
+                          height={600}
+                          className="w-full h-auto block group-hover:scale-105 transition-transform duration-700"
+                          style={{ transitionTimingFunction: "cubic-bezier(0.16,1,0.3,1)" }}
+                          sizes="(max-width:768px) 100vw, (max-width:1024px) 50vw, 25vw"
+                        />
+                      </div>
+                      {/* Text below image */}
+                      <div className="p-4">
+                        <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--color-lunar-silver)] mb-1 opacity-60" style={{ fontFamily: "var(--font-mono)" }}>Colección</p>
+                        <h3 className="font-editorial text-lg font-medium text-[var(--color-star-white)] mb-1">{col.name}</h3>
+                        <p className="text-xs text-[var(--color-lunar-silver)] opacity-70">{col.desc}</p>
+                      </div>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {collections.map((col) => (
